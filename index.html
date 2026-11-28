@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在场 · 活动现场作品集 2023—2024</title>
+<meta name="description" content="五场品牌活动的现场记录：2023 春/秋飞书未来无限大会、2024 三亚飞书客户答谢宴、走近客户·泡泡玛特闭门会、品牌星球 x 飞书「我的公司管理坦白局」。">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%230A0C10"/><path d="M7 25 L25 7" stroke="%23FF9A3C" stroke-width="3"/><rect x="21" y="5" width="7" height="7" fill="%23EDE8DF"/></svg>'>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@300;400;500&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&display=swap">
+<style>
+/* ===== tokens ===== */
+:root{
+  --ink:#0A0C10;
+  --ink-2:#12151C;
+  --chalk:#EDE8DF;
+  --muted:rgba(237,232,223,.60);
+  --faint:rgba(237,232,223,.36);
+  --hair:rgba(237,232,223,.16);
+  --accent:#3D6BFF;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  --disp:"Bodoni Moda",Georgia,"Times New Roman",serif;
+  --pad:clamp(18px,4.2vw,64px);
+  --gap:clamp(10px,1.5vw,24px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--chalk);
+  font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,dl,figure{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:100%;max-width:1560px;margin-inline:auto;padding-inline:var(--pad)}
+.hair{height:1px;background:var(--hair);width:100%}
+
+/* ===== 氛围层 ===== */
+.grain{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;pointer-events:none;background:rgba(237,232,223,.1)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:background-color .5s var(--ease)}
+
+.rail{position:fixed;left:clamp(8px,1.2vw,20px);top:50%;transform:translateY(-50%);z-index:55;display:none;flex-direction:column;gap:14px}
+.rail a{font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:var(--faint);display:flex;align-items:center;gap:8px;padding:6px 4px;transition:color .35s var(--ease)}
+.rail a::before{content:"";width:0;height:1px;background:var(--accent);transition:width .4s var(--ease)}
+.rail a:hover{color:var(--chalk)}
+.rail a.on{color:var(--chalk)}
+.rail a.on::before{width:16px}
+
+.pips{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;display:flex;gap:2px;padding:5px 8px;border-radius:999px;background:rgba(10,12,16,.94);border:1px solid var(--hair)}
+.pips button{width:34px;height:34px;display:grid;place-items:center;border-radius:999px}
+.pips button span{width:5px;height:5px;border-radius:999px;background:var(--faint);transition:all .35s var(--ease)}
+.pips button.on span{width:20px;background:var(--accent)}
+
+/* ===== 封面 ===== */
+.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.cover-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.cover-media img{width:100%;height:100%;object-fit:cover;object-position:52% 46%;transform:scale(1.06) translate3d(0,0,0);will-change:transform}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,10,13,.94) 0%,rgba(8,10,13,.55) 32%,rgba(8,10,13,0) 64%),linear-gradient(to right,rgba(8,10,13,.6) 0%,rgba(8,10,13,0) 50%)}
+.plate{position:absolute;inset:clamp(10px,1.6vw,22px);z-index:4;pointer-events:none}
+.plate i{position:absolute;width:22px;height:22px;border:1px solid rgba(237,232,223,.38)}
+.plate i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.plate i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.plate i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.plate i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.cover-top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:clamp(30px,4.4vw,56px) var(--pad) 0}
+.mark{font-size:10.5px;letter-spacing:.2em;color:rgba(237,232,223,.74);line-height:1.7}
+.mark b{display:block;font-weight:400;color:var(--chalk);letter-spacing:.14em}
+.cover-body{position:relative;z-index:5;padding:0 var(--pad) clamp(20px,3vw,34px);margin-top:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:clamp(10px,1.5vw,16px);font-size:11px;letter-spacing:.18em;color:rgba(237,232,223,.66)}
+.eyebrow::before{content:"";width:clamp(26px,4vw,56px);height:1px;background:var(--accent)}
+.cover h1{font-family:var(--serif);font-weight:900;font-size:clamp(78px,21vw,260px);line-height:.86;letter-spacing:-.045em;margin-left:-.03em}
+.cover h1 em{display:block;font-family:var(--disp);font-style:normal;font-weight:400;font-size:clamp(10px,1vw,13px);letter-spacing:.18em;line-height:1;color:rgba(237,232,223,.6);margin-top:clamp(12px,1.8vw,20px);margin-left:.3em}
+.cover-sub{margin-top:clamp(14px,2vw,22px);max-width:30em;font-size:clamp(13px,1.25vw,15px);line-height:1.9;color:rgba(237,232,223,.7);font-weight:300;text-wrap:pretty}
+.cover-foot{margin-top:clamp(26px,3.4vw,42px);display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.cf{display:flex;flex-direction:column;gap:5px;font-size:10.5px;letter-spacing:.13em;color:rgba(237,232,223,.56)}
+.cf + .cf{align-items:flex-end;text-align:right}
+.cf span:first-child{color:rgba(237,232,223,.82)}
+.side-vert{position:absolute;right:calc(var(--pad) - 6px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:5;display:none;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.22em;color:rgba(237,232,223,.48)}
+
+/* ===== 走马条 ===== */
+.ticker{border-block:1px solid var(--hair);overflow:hidden;padding-block:13px;background:rgba(18,21,28,.5)}
+.ticker .track{display:flex;width:max-content;animation:slide 56s linear infinite}
+.ticker .track span{display:inline-block;padding-right:clamp(22px,3.4vw,48px);font-size:clamp(11px,1.05vw,12.5px);letter-spacing:.14em;color:rgba(237,232,223,.58);white-space:nowrap}
+.ticker .track span b{font-weight:400;color:rgba(237,232,223,.9)}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ===== 活动回顾 ===== */
+.review{padding-block:clamp(48px,7vw,110px)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:clamp(18px,2.2vw,28px)}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.8vw,50px);line-height:1.1;letter-spacing:-.01em}
+.sec-head .latin{font-family:var(--disp);font-size:11px;letter-spacing:.26em;color:var(--faint)}
+.list{border-top:1px solid var(--hair)}
+.row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:4px;align-items:center;
+  padding:clamp(16px,1.9vw,26px) 0;border-bottom:1px solid var(--hair);
+  transition:background .4s var(--ease);
+}
+.row .r-no{grid-column:1;grid-row:1/span 2;align-self:start;width:2.2em;padding-top:5px;font-family:var(--disp);font-size:12px;color:var(--accent);letter-spacing:.05em}
+.row .r-name{grid-column:2;grid-row:1;font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.1vw,28px);line-height:1.35;letter-spacing:-.005em;transition:transform .4s var(--ease)}
+.row .r-meta{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.row .r-meta i{font-style:normal;color:var(--faint)}
+.row .r-go{grid-column:3;grid-row:1/span 2;display:grid;place-items:center;width:32px;height:32px;color:var(--faint);transition:color .35s var(--ease),transform .4s var(--ease)}
+.row:hover .r-name{transform:translateX(6px)}
+.row:hover .r-go{color:var(--accent);transform:translateX(4px)}
+
+/* ===== 章节 ===== */
+.chapter{padding-block:clamp(46px,7vw,120px);position:relative}
+.ch-head{display:flex;flex-direction:column;gap:clamp(8px,1.1vw,14px);margin-bottom:clamp(24px,3.4vw,48px)}
+.ch-num{font-family:var(--disp);font-size:clamp(46px,6.4vw,96px);line-height:.82;color:var(--ch-accent);letter-spacing:-.02em}
+.ch-title{font-family:var(--serif);font-weight:900;font-size:clamp(22px,4.2vw,54px);line-height:1.26;letter-spacing:-.015em;text-wrap:balance}
+.ch-line{margin-top:clamp(8px,1.1vw,12px);font-size:clamp(13px,1.1vw,15px);line-height:1.8;color:var(--muted);font-weight:300;max-width:34em;text-wrap:pretty}
+.ch-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin-top:clamp(16px,2vw,24px);padding-top:14px;border-top:1px solid var(--hair)}
+.ch-meta > div{min-width:0}
+.ch-meta dt{font-size:9.5px;letter-spacing:.18em;color:var(--faint);margin-bottom:4px}
+.ch-meta dd{margin:0;font-size:clamp(12px,1.05vw,13.5px);line-height:1.6;color:var(--chalk)}
+
+/* 图组 */
+.band{margin-top:clamp(18px,2.6vw,40px)}
+.pair{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+.trio{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+.solo{max-width:min(520px,100%);margin-inline:auto}
+.ph{margin:0}
+.ph-media{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--ink-2);cursor:zoom-in}
+.ph-media img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);transition:transform .9s var(--ease);will-change:transform}
+.ph-media:hover img{transform:scale(1.03)}
+.ph-media::after{content:"";position:absolute;inset:0;border:1px solid rgba(237,232,223,.09);pointer-events:none}
+.ph figcaption{display:flex;gap:9px;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px solid var(--hair);font-size:12px;line-height:1.6;color:var(--muted)}
+.ph figcaption .pl{font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--ch-accent);flex:none}
+.bleed{width:100%}
+.ph-media[data-ar="hero"]{aspect-ratio:4/3}
+.ph-media[data-ar="half"]{aspect-ratio:3/2}
+.ph-media[data-ar="tall"]{aspect-ratio:3/4}
+.ph-media[data-ar="port"]{aspect-ratio:4/5}
+
+/* 浅色章节 */
+.chapter.light{background:#FAF1F2;color:#171013;--chalk:#171013;--muted:rgba(23,16,19,.64);--faint:rgba(23,16,19,.42);--hair:rgba(23,16,19,.15)}
+.chapter.light .ph-media{background:#EFE0E4}
+.chapter.light .ph-media::after{border-color:rgba(23,16,19,.1)}
+
+/* ===== 谢幕 ===== */
+.end{padding-block:clamp(70px,10vw,150px);text-align:center}
+.end .kicker{font-size:10px;letter-spacing:.28em;color:var(--faint);margin-bottom:clamp(18px,2.6vw,28px)}
+.end h3{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.8vw,62px);line-height:1.34;letter-spacing:-.02em;text-wrap:balance;max-width:16em;margin-inline:auto}
+.end p{margin:clamp(16px,2.2vw,26px) auto 0;max-width:30em;font-size:clamp(13px,1.05vw,14.5px);line-height:1.95;color:var(--muted);font-weight:300}
+.to-top{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(28px,3.6vw,42px);padding:12px 20px;border:1px solid var(--hair);border-radius:999px;font-size:12px;letter-spacing:.12em;transition:border-color .4s var(--ease),color .4s var(--ease)}
+.to-top:hover{border-color:var(--accent);color:var(--accent)}
+.to-top svg{width:12px;height:12px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px var(--pad) clamp(24px,3vw,38px);border-top:1px solid var(--hair);font-size:10.5px;letter-spacing:.12em;color:var(--faint)}
+.foot span{display:block}
+
+/* ===== 灯箱 ===== */
+.lb{position:fixed;inset:0;z-index:90;display:none;background:rgba(6,7,10,.985)}
+.lb[data-open]{display:block}
+.lb-stage{position:absolute;inset:clamp(52px,6vw,72px) clamp(14px,5vw,80px) clamp(66px,7vw,78px);display:grid;place-items:center}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .45s var(--ease)}
+.lb-stage img[data-on]{opacity:1}
+.lb-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--pad) calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.lb-bar .cap{max-width:70ch;line-height:1.6}
+.lb-bar .count{font-family:var(--disp);font-size:15px;letter-spacing:.02em;color:var(--chalk);flex:none}
+.lb-close{position:absolute;top:0;right:0;width:56px;height:56px;display:grid;place-items:center;color:var(--chalk);z-index:2}
+.lb-close svg{width:16px;height:16px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:88px;display:grid;place-items:center;color:rgba(237,232,223,.55);transition:color .3s var(--ease)}
+.lb-nav:hover{color:var(--chalk)}
+.lb-nav.prev{left:0}
+.lb-nav.next{right:0}
+.lb-nav svg{width:18px;height:18px}
+
+/* ===== 动效 ===== */
+.reveal{opacity:.001;clip-path:inset(0 0 10% 0);transition:opacity .9s var(--ease),clip-path 1.05s var(--ease)}
+.reveal.in{opacity:1;clip-path:inset(0 0 0 0)}
+.reveal[data-d="1"]{transition-delay:.08s}
+.reveal[data-d="2"]{transition-delay:.16s}
+
+/* ===== 断点 ===== */
+@media (min-width:560px){
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ch-meta > div:last-child{grid-column:auto}
+}
+@media (min-width:760px){
+  .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ch-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:clamp(16px,2.6vw,40px)}
+  .ch-num{margin-top:-.04em}
+  .ph-media[data-ar="hero"]{aspect-ratio:21/9}
+}
+@media (min-width:900px){
+  .rail{display:flex}
+  .pips{display:none}
+  .side-vert{display:block}
+  .row{column-gap:22px}
+  .row .r-no{width:2.6em;padding-top:8px;font-size:13px}
+  .row:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 70%)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;clip-path:none;transition:none}
+  .ticker .track{animation:none}
+  .cover-media img{transform:none}
+  .ph-media img{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<nav class="rail" aria-label="章节索引">
+  <a href="#cover" data-nav="cover"><b>00</b></a>
+  <a href="#ch1" data-nav="ch1"><b>01</b></a>
+  <a href="#ch2" data-nav="ch2"><b>02</b></a>
+  <a href="#ch3" data-nav="ch3"><b>03</b></a>
+  <a href="#ch4" data-nav="ch4"><b>04</b></a>
+</nav>
+<nav class="pips" aria-label="章节索引">
+  <button type="button" data-nav="cover" aria-label="回到封面"><span></span></button>
+  <button type="button" data-nav="ch1" aria-label="第一场"><span></span></button>
+  <button type="button" data-nav="ch2" aria-label="第二场"><span></span></button>
+  <button type="button" data-nav="ch3" aria-label="第三场"><span></span></button>
+  <button type="button" data-nav="ch4" aria-label="第四场"><span></span></button>
+</nav>
+
+<main>
+<!-- ===== 封面 ===== -->
+<section class="cover" id="cover" data-section="cover" data-accent="#FF9A3C">
+  <div class="cover-media"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KbR5byxYLokqg2xV2C8cTS8Ensh" alt="三亚 FUTURE NIGHT 客户答谢宴现场的打铁花" fetchpriority="high"></div>
+  <div class="plate" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="cover-top">
+    <div class="mark"><b>活动现场作品集</b>2023 — 2024</div>
+    <div class="mark" style="text-align:right">五场活动 · 十八帧现场</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="eyebrow">从策划案，到场馆里</div>
+    <h1>在场<em>Present · Live · On Site</em></h1>
+    <div class="cover-foot">
+      <div class="cf"><span>北京 · 三亚</span><span>封面：FUTURE NIGHT</span></div>
+      <div class="cf"><span>向下滚动</span><span>04 CHAPTERS</span></div>
+    </div>
+  </div>
+
+  <span class="side-vert" aria-hidden="true">灯亮起之前的十分钟</span>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span><b>2023 春</b> 业务未来式</span><span><b>2023 秋</b> 飞书未来式</span><span><b>2024</b> 三亚 FUTURE NIGHT</span><span><b>走近先进</b> 泡泡玛特</span><span><b>品牌星球 × 飞书</b> 坦白局</span><span>五场活动／十八帧现场／</span>
+    <span><b>2023 春</b> 业务未来式</span><span><b>2023 秋</b> 飞书未来式</span><span><b>2024</b> 三亚 FUTURE NIGHT</span><span><b>走近先进</b> 泡泡玛特</span><span><b>品牌星球 × 飞书</b> 坦白局</span><span>五场活动／十八帧现场／</span>
+  </div>
+</div>
+
+<!-- ===== 活动回顾 ===== -->
+<section class="review" id="review" data-section="cover" data-accent="#FF9A3C">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>活动回顾</h2>
+      <span class="latin">FIVE EVENTS / 2023—2024</span>
+    </div>
+    <div class="list">
+      <a class="row" href="#ch1">
+        <span class="r-no">01</span>
+        <span class="r-name">飞书未来无限大会</span>
+        <span class="r-meta"><i>2023 春 · 秋</i><i>北京</i><i>品牌大会</i></span>
+        <span class="r-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="row" href="#ch2">
+        <span class="r-no">02</span>
+        <span class="r-name">三亚飞书客户答谢宴</span>
+        <span class="r-meta"><i>2024</i><i>海南 · 三亚</i><i>客户答谢</i></span>
+        <span class="r-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="row" href="#ch3">
+        <span class="r-no">03</span>
+        <span class="r-name">走近客户 · 泡泡玛特</span>
+        <span class="r-meta"><i>2024.04.27</i><i>北京</i><i>闭门会</i></span>
+        <span class="r-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="row" href="#ch4">
+        <span class="r-no">04</span>
+        <span class="r-name">品牌星球 × 飞书 · 坦白局</span>
+        <span class="r-meta"><i>2024</i><i>消费行业专场</i><i>闭门对谈</i></span>
+        <span class="r-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 未来无限大会 ===== -->
+<article class="chapter" id="ch1" data-section="ch1" data-accent="#3D6BFF" style="--ch-accent:#3D6BFF">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num">01</div>
+      <div>
+        <h2 class="ch-title">飞书未来无限大会</h2>
+        <p class="ch-line">2023 春与秋两场：主会场、场外装置与控台。</p>
+        <dl class="ch-meta">
+          <div><dt>时间</dt><dd>2023.03.22 &amp; 2023.11.22</dd></div>
+          <div><dt>地点</dt><dd>北京</dd></div>
+          <div><dt>主题</dt><dd>业务未来式 · 飞书未来式</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="ph reveal">
+      <div class="ph-media" data-ar="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PQRdbEaEQoiHpWxGvaNcGI5nnBc" alt="2023 春季大会主会场，客户 logo 墙沿弧形屏幕展开" loading="lazy" decoding="async"></div>
+      <figcaption><span class="pl">PL.01</span>2023 春 · 主会场，弧形屏沿着客户 logo 墙一段段展开</figcaption>
+    </figure>
+
+    <div class="band pair">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="half"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z6xmbFC9toWEOgxsJRYcs6PknOg" alt="主会场大屏上的「业务未来式」与进场观众" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.02</span>2023 春 · 开场前的主屏</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="1">
+        <div class="ph-media" data-ar="half"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OCtsbbMxmofXdAxkxi5cMvWVnxf" alt="控台视角下的空场彩排" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.03</span>2023 春 · 空场彩排，控台视角</figcaption>
+      </figure>
+    </div>
+
+    <div class="band trio">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="tall"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z0gibVGHzozkx5xfiFWcDe0fnxe" alt="控台前值守的工作人员" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.04</span>2023 春 · 控台值守</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="1">
+        <div class="ph-media" data-ar="tall"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BYxibP0KooWk37xARzLcrcmXnjh" alt="场外放大的飞书 logo 装置" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.05</span>2023 秋 · 场外的飞书 logo 装置</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="2">
+        <div class="ph-media" data-ar="tall" style="--pos:center 40%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UZN7bRbsRoPmJHxwbvgcasZ8npe" alt="场内霓虹灯字「飞书未来式」与转播摄像机" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.06</span>2023 秋 · 霓虹字挂在转播机位上方</figcaption>
+      </figure>
+    </div>
+  </div>
+</article>
+
+<!-- ===== 02 三亚 ===== -->
+<article class="chapter" id="ch2" data-section="ch2" data-accent="#FF9A3C" style="--ch-accent:#FF9A3C">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num">02</div>
+      <div>
+        <h2 class="ch-title">三亚飞书客户答谢宴</h2>
+        <p class="ch-line">海边草坪上的答谢宴，白天与入夜是两套布景。</p>
+        <dl class="ch-meta">
+          <div><dt>时间</dt><dd>2024</dd></div>
+          <div><dt>地点</dt><dd>海南 · 三亚</dd></div>
+          <div><dt>主题</dt><dd>FUTURE NIGHT</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="ph reveal">
+      <div class="ph-media" data-ar="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TvFTbAqHfowWRzxYZ4UcELROnoh" alt="三亚 FUTURE NIGHT 草坪晚宴航拍" loading="lazy" decoding="async"></div>
+      <figcaption><span class="pl">PL.07</span>草坪晚宴 · 航拍</figcaption>
+    </figure>
+
+    <div class="band">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="hero" style="--pos:center 42%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KbR5byxYLokqg2xV2C8cTS8Ensh" alt="夜色中的打铁花与 Feishu 灯牌" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.08</span>打铁花 · 夜里的开场</figcaption>
+      </figure>
+    </div>
+
+    <div class="band pair">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="half"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SIuSb9eEioIeoix0X0Vcnw83nsd" alt="FUTURE NIGHT 主视觉字牌与花艺" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.09</span>FUTURE NIGHT 主视觉</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="1">
+        <div class="ph-media" data-ar="half"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S0A1bQnRKo4wOOxpvbCccmKVnuf" alt="码头边挂满蓝白气球的游艇" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.10</span>码头 · 出海前的游艇</figcaption>
+      </figure>
+    </div>
+
+    <div class="band solo">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="tall" style="--pos:center 30%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FIzzb3vy4o37SQxPBDdccUi4nRg" alt="工作人员在 FUTURE NIGHT 主视觉前留影" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.11</span>草坡前 · 会前留影</figcaption>
+      </figure>
+    </div>
+  </div>
+</article>
+
+<!-- ===== 03 泡泡玛特 ===== -->
+<article class="chapter light" id="ch3" data-section="ch3" data-accent="#D6316B" style="--ch-accent:#D6316B">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num">03</div>
+      <div>
+        <h2 class="ch-title">走近客户 · 泡泡玛特</h2>
+        <p class="ch-line">把闭门会放进品牌自己的乐园里。</p>
+        <dl class="ch-meta">
+          <div><dt>时间</dt><dd>2024.04.27</dd></div>
+          <div><dt>地点</dt><dd>北京 · 泡泡玛特城市乐园</dd></div>
+          <div><dt>形式</dt><dd>「走近先进」闭门会</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="ph reveal">
+      <div class="ph-media" data-ar="hero"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UFw2bOSOao0ac1xz5LScjjbgnTe" alt="展柜里的 IP 雕塑与整面墙的小手办" loading="lazy" decoding="async"></div>
+      <figcaption><span class="pl">PL.12</span>展柜 · 一面墙的 IP</figcaption>
+    </figure>
+
+    <div class="band trio">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="tall" style="--pos:center 62%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TD9QbIecnocv38xqoeLcHjwqnKH" alt="泡泡玛特城市乐园的白色城堡" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.13</span>城市乐园 · 白色城堡</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="1">
+        <div class="ph-media" data-ar="tall" style="--pos:center 45%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RHFkbzqSHovjcmxVk4fcArEQnme" alt="乐园里的太阳花造型装置" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.14</span>乐园装置 · 太阳花</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="2">
+        <div class="ph-media" data-ar="tall" style="--pos:center 40%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XEoqbcBDdohPzOxp1Ibci5dfnie" alt="粉色闭门会现场与写着名字的桌牌" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.15</span>闭门会现场 · 粉色会场与桌牌</figcaption>
+      </figure>
+    </div>
+  </div>
+</article>
+
+<!-- ===== 04 坦白局 ===== -->
+<article class="chapter" id="ch4" data-section="ch4" data-accent="#D9A0FF" style="--ch-accent:#D9A0FF">
+  <div class="wrap">
+    <header class="ch-head">
+      <div class="ch-num">04</div>
+      <div>
+        <h2 class="ch-title">品牌星球 × 飞书 · 坦白局</h2>
+        <p class="ch-line">一叠坦白卡，一圈同行。</p>
+        <dl class="ch-meta">
+          <div><dt>时间</dt><dd>2024</dd></div>
+          <div><dt>专场</dt><dd>消费行业</dd></div>
+          <div><dt>形式</dt><dd>第二期 · 闭门对谈</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="ph reveal">
+      <div class="ph-media" data-ar="hero" style="--pos:center 45%"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QQSVbTdlbomKcFxFYVIcDaSqn4f" alt="品牌星球 × 飞书 坦白局消费行业专场大合影" loading="lazy" decoding="async"></div>
+      <figcaption><span class="pl">PL.16</span>消费行业专场 · 大合影</figcaption>
+    </figure>
+
+    <div class="band pair">
+      <figure class="ph reveal">
+        <div class="ph-media" data-ar="half"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TQMDbZQuHosS6lxle76chjrbnSb" alt="绣球花上的蓝色坦白卡" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.17</span>「坦白卡」VOL.2 · 消费行业篇</figcaption>
+      </figure>
+      <figure class="ph reveal" data-d="1">
+        <div class="ph-media" data-ar="half"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KC76bQZqlo7s6cx8O2ccahNInze" alt="写着团队「坦白」+1 的桌面立牌" loading="lazy" decoding="async"></div>
+        <figcaption><span class="pl">PL.18</span>桌牌 · 团队「坦白」+1</figcaption>
+      </figure>
+    </div>
+  </div>
+</article>
+
+<!-- ===== 谢幕 ===== -->
+<section class="end" id="end" data-section="end" data-accent="#FF9A3C">
+  <div class="wrap">
+    <div class="kicker">谢幕 / CLOSING</div>
+    <h3>灯灭之后，<br>还剩一张照片。</h3>
+    <p>五场活动，十八帧现场。</p>
+    <a class="to-top" href="#cover">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+      回到开头
+    </a>
+  </div>
+</section>
+
+<div class="foot">
+  <span>活动现场作品集 · 2023—2024</span>
+  <span>编排 / 宋炎玲</span>
+  <span>点击任意照片可放大</span>
+</div>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button class="lb-close" type="button" aria-label="关闭">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <button class="lb-nav prev" type="button" aria-label="上一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5L8 12l7 7"/></svg>
+  </button>
+  <button class="lb-nav next" type="button" aria-label="下一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lb-bar">
+    <span class="cap" id="lb-cap"></span>
+    <span class="count" id="lb-count"></span>
+  </div>
+</div>
+</main>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 入场揭示 */
+  var reveals = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add('in'); });
+  }
+
+  /* 进度条 · 章节灯火 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  var navs = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var bar = document.getElementById('bar');
+  var coverImg = document.querySelector('.cover-media img');
+  var pending = false;
+
+  function frame() {
+    var y = window.scrollY || window.pageYOffset;
+    var h = window.innerHeight;
+    var total = Math.max(1, document.documentElement.scrollHeight - h);
+    bar.style.width = Math.min(100, Math.max(0, (y / total) * 100)) + '%';
+
+    var probe = h * 0.42, cur = null;
+    for (var i = 0; i < sections.length; i++) {
+      var r = sections[i].getBoundingClientRect();
+      if (r.top <= probe && r.bottom > probe) { cur = sections[i]; break; }
+    }
+    if (cur) {
+      var ac = cur.getAttribute('data-accent');
+      if (ac) root.style.setProperty('--accent', ac);
+      var id = cur.getAttribute('data-section');
+      navs.forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-nav') === id); });
+    }
+    if (!reduce && coverImg && y < h * 1.2) {
+      coverImg.style.transform = 'scale(1.06) translate3d(0,' + (y * 0.12) + 'px,0)';
+    }
+    pending = false;
+  }
+  function onScroll() { if (!pending) { pending = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  Array.prototype.forEach.call(document.querySelectorAll('.pips button'), function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.getAttribute('data-nav'));
+      if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* 灯箱 */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbCount = document.getElementById('lb-count');
+  var idx = 0, lastFocus = null;
+
+  var items = Array.prototype.map.call(document.querySelectorAll('.ph-media'), function (m, i) {
+    var img = m.querySelector('img');
+    var fig = m.closest('figure');
+    var capEl = fig ? fig.querySelector('figcaption') : null;
+    var cap = capEl ? capEl.textContent.replace(/\s+/g, ' ').trim() : (img.getAttribute('alt') || '');
+    m.setAttribute('role', 'button');
+    m.tabIndex = 0;
+    m.setAttribute('aria-label', '查看大图：' + (img.getAttribute('alt') || ''));
+    m.addEventListener('click', function () { openLb(i); });
+    m.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
+    });
+    return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', cap: cap };
+  });
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var it = items[idx];
+    lbImg.removeAttribute('data-on');
+    lbImg.setAttribute('src', it.src);
+    lbImg.setAttribute('alt', it.alt);
+    lbCap.textContent = it.cap;
+    lbCount.textContent = pad(idx + 1) + ' / ' + pad(items.length);
+    if (lbImg.complete) { lbImg.setAttribute('data-on', ''); }
+    else { lbImg.onload = function () { lbImg.setAttribute('data-on', ''); }; }
+  }
+  function openLb(i) {
+    lastFocus = document.activeElement;
+    lb.setAttribute('data-open', '');
+    document.body.style.overflow = 'hidden';
+    show(i);
+    lb.querySelector('.lb-close').focus();
+  }
+  function closeLb() {
+    lb.removeAttribute('data-open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  lb.querySelector('.lb-close').addEventListener('click', closeLb);
+  lb.querySelector('.lb-nav.prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+  lb.querySelector('.lb-nav.next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('lb-stage')) closeLb();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.hasAttribute('data-open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+</body>
+</html>
